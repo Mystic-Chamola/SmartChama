@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">SmartChama</string>
+    <string name="empty_contributions_title">No Contributions Yet</string>
+    <string name="empty_contributions_subtitle">Be the first to contribute to this chama!</string>
+    <string name="empty_activity_title">No Activity</string>
+    <string name="empty_activity_subtitle">Contributions and transactions will appear here</string>
+    <string name="empty_insights_title">No Data Yet</string>
+    <string name="empty_insights_subtitle">Insights will appear once contributions are made</string>
+    <string name="empty_members_title">No Members</string>
+    <string name="empty_members_subtitle">This chama has no members yet. Invite others using the invite code!</string>
+    <string name="empty_chamas_title">No Chamas</string>
+    <string name="empty_chamas_subtitle">You are not part of any chama yet</string>
+    <string name="add_contribution">Add Contribution</string>
+    <string name="create_chama">Create Chama</string>
+</resources>

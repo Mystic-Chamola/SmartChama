@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "8243833718",
+    "project_id": "smartchama20-afd31",
+    "storage_bucket": "smartchama20-afd31.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:8243833718:android:9abab71dbf1d642aa82857",
+        "android_client_info": {
+          "package_name": "com.smartchama.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzaHBMFBHZjYa9RuyV2zCwAHnVR4cZfBE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
