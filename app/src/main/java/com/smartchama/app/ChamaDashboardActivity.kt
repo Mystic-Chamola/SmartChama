@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -14,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.smartchama.app.data.DarkModePrefs
 import com.smartchama.app.navigation.BottomNavGraph
 import com.smartchama.app.ui.theme.SmartChamaTheme
 import com.smartchama.app.viewmodel.ChamaViewModelRefactored
@@ -29,7 +31,13 @@ class ChamaDashboardActivity : ComponentActivity() {
 
         setContent {
             var currentChamaId by rememberSaveable { mutableStateOf(intent.getStringExtra("CHAMA_ID")) }
-            SmartChamaTheme {
+
+            // Collect saved dark mode preference
+            val darkModePrefs = DarkModePrefs(applicationContext)
+            val isDarkTheme by darkModePrefs.isDarkMode.collectAsStateWithLifecycle(initialValue = false)
+
+            // Apply theme with user preference
+            SmartChamaTheme(darkTheme = isDarkTheme) {
                 val viewModel: ChamaViewModelRefactored = hiltViewModel()
                 val snackbarHostState = remember { SnackbarHostState() }
                 val scope = rememberCoroutineScope()
@@ -56,6 +64,8 @@ class ChamaDashboardActivity : ComponentActivity() {
                     BottomNavGraph(
                         chamaId = currentChamaId,
                         viewModel = viewModel,
+                        darkModePrefs = darkModePrefs,
+                        modifier = Modifier.padding(innerPadding),
                         onCreateChama = {
                             startActivity(Intent(this@ChamaDashboardActivity, CreateChamaActivity::class.java))
                         },

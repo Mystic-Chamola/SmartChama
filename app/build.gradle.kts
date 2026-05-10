@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.mp.android.chart)
     implementation("com.google.accompanist:accompanist-swiperefresh:0.36.0")
     implementation("com.valentinilk.shimmer:compose-shimmer:1.3.1")
+    implementation("androidx.datastore:datastore-preferences:1.1.2")
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.59.2")

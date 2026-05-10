@@ -12,6 +12,7 @@ import com.smartchama.app.viewmodel.ChamaViewModelRefactored
 @Composable
 fun JoinChamaScreen(
     viewModel: ChamaViewModelRefactored,
+    modifier: Modifier = Modifier,
     onJoined: (String) -> Unit
 ) {
     var inviteCode by remember { mutableStateOf("") }
@@ -37,7 +38,7 @@ fun JoinChamaScreen(
     }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -27,11 +27,12 @@ import com.smartchama.app.viewmodel.AuthViewModel
 @Composable
 fun LoginScreen(
     viewModel: AuthViewModel,
+    modifier: Modifier = Modifier,
     onNavigateToSignup: () -> Unit,
     onLoginSuccess: () -> Unit
 ) {
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Column(

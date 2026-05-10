@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import com.smartchama.app.ui.auth.LoginScreen
 import com.smartchama.app.ui.auth.SignupScreen
 import com.smartchama.app.viewmodel.AuthViewModel
@@ -34,6 +35,7 @@ private val AuthScreenSaver = Saver<AuthScreen, String>(
 @Composable
 fun AuthNavigation(
     viewModel: AuthViewModel,
+    modifier: Modifier = Modifier,
     onAuthSuccess: () -> Unit
 ) {
     var currentScreen by rememberSaveable(stateSaver = AuthScreenSaver) {
@@ -43,6 +45,7 @@ fun AuthNavigation(
     when (currentScreen) {
         AuthScreen.Login -> LoginScreen(
             viewModel = viewModel,
+            modifier = modifier,
             onNavigateToSignup = {
                 viewModel.clearErrors()
                 currentScreen = AuthScreen.Signup
@@ -51,6 +54,7 @@ fun AuthNavigation(
         )
         AuthScreen.Signup -> SignupScreen(
             viewModel = viewModel,
+            modifier = modifier,
             onNavigateToLogin = {
                 viewModel.clearErrors()
                 currentScreen = AuthScreen.Login

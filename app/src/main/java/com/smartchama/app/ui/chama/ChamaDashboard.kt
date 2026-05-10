@@ -134,7 +134,7 @@ fun DashboardTab(
     val hasMoreData by viewModel.hasMoreData.collectAsStateWithLifecycle()
     val isLoadingMore by viewModel.isLoadingMore.collectAsStateWithLifecycle()
 
-    // Fallback: use full contributions list if pagination is empty (e.g., during development)
+    // Fallback: use full contributions list if pagination is empty
     val displayContributions = if (pagedContributions.isNotEmpty()) pagedContributions else contributions
 
     // Auto-refresh first page when contributions are loaded (prevent empty state)
@@ -616,6 +616,7 @@ fun ActivityItemRow(
             ) {
                 // Row with activity type (weighted) and category chip (fixed)
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -624,7 +625,7 @@ fun ActivityItemRow(
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)   // ← FIX: allows text to expand
+                        modifier = Modifier.weight(1f)   // Prevents truncation of "Contribution"
                     )
                     if (activity is ActivityItem.ContributionActivity) {
                         SuggestionChip(
@@ -643,6 +644,7 @@ fun ActivityItemRow(
                 Spacer(modifier = Modifier.height(4.dp))
                 // Row with user name, timestamp, admin badge
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {

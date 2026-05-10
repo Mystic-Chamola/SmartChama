@@ -16,6 +16,7 @@ import com.smartchama.app.ui.components.ShimmerPlaceholder
 import com.smartchama.app.util.CurrencyFormatter
 import com.smartchama.app.viewmodel.ChamaViewModelRefactored
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InsightsScreen(
     chamaId: String?,
@@ -26,59 +27,66 @@ fun InsightsScreen(
     val totalSavings by viewModel.totalSavings.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
 
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        item {
-            Text(
-                text = "Insights",
-                style = MaterialTheme.typography.headlineMedium
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text("Insights") },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
             )
         }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Title is now in the top bar – no need for a separate Text item.
 
-        when {
-            isLoading -> {
-                item { ShimmerPlaceholder(modifier = Modifier.height(200.dp).fillMaxWidth()) }
-                item { ShimmerPlaceholder(modifier = Modifier.height(100.dp).fillMaxWidth()) }
-            }
-            totalSavings == 0.0 && insights.totalContributions == 0.0 -> {
-                item {
-                    EmptyState(
-                        icon = Icons.Default.Analytics,
-                        title = "No Data Yet",
-                        subtitle = "Insights will appear once contributions are made",
-                        actionText = null
-                    )
+            when {
+                isLoading -> {
+                    item { ShimmerPlaceholder(modifier = Modifier.height(200.dp).fillMaxWidth()) }
+                    item { ShimmerPlaceholder(modifier = Modifier.height(100.dp).fillMaxWidth()) }
                 }
-            }
-            else -> {
-                item {
-                    InsightsCard(insights = insights)
+                totalSavings == 0.0 && insights.totalContributions == 0.0 -> {
+                    item {
+                        EmptyState(
+                            icon = Icons.Default.Analytics,
+                            title = "No Data Yet",
+                            subtitle = "Insights will appear once contributions are made",
+                            actionText = null
+                        )
+                    }
                 }
+                else -> {
+                    item {
+                        InsightsCard(insights = insights)
+                    }
 
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp)
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                         ) {
-                            Text(
-                                text = "Total Group Savings",
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = CurrencyFormatter.formatKES(totalSavings),
-                                style = MaterialTheme.typography.headlineMedium,
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp)
+                            ) {
+                                Text(
+                                    text = "Total Group Savings",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = CurrencyFormatter.formatKES(totalSavings),
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
                         }
                     }
                 }

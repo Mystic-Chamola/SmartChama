@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -49,18 +48,17 @@ class JoinChamaActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                 ) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-                        JoinChamaScreen(
-                            viewModel = viewModel,
-                            onJoined = { chamaId ->
-                                val intent = Intent(this@JoinChamaActivity, ChamaDashboardActivity::class.java)
-                                intent.putExtra("CHAMA_ID", chamaId)
-                                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                                startActivity(intent)
-                                finish()
-                            }
-                        )
-                    }
+                    JoinChamaScreen(
+                        viewModel = viewModel,
+                        modifier = Modifier.padding(innerPadding),
+                        onJoined = { chamaId ->
+                            val intent = Intent(this@JoinChamaActivity, ChamaDashboardActivity::class.java)
+                            intent.putExtra("CHAMA_ID", chamaId)
+                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            startActivity(intent)
+                            finish()
+                        }
+                    )
                 }
             }
         }

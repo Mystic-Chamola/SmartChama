@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -20,9 +21,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.smartchama.app.data.DarkModePrefs
 import com.smartchama.app.ui.chama.ActivityScreen
 import com.smartchama.app.ui.chama.DashboardScreen
 import com.smartchama.app.ui.chama.InsightsScreen
+import com.smartchama.app.ui.profile.ProfileScreen
 import com.smartchama.app.viewmodel.ChamaViewModelRefactored
 
 sealed class BottomNavItem(
@@ -47,12 +50,20 @@ sealed class BottomNavItem(
         label = "Insights",
         icon = { Icon(Icons.Default.Info, contentDescription = "Insights") }
     )
+
+    object Profile : BottomNavItem(
+        route = "profile",
+        label = "Profile",
+        icon = { Icon(Icons.Default.Person, contentDescription = "Profile") }
+    )
 }
 
 @Composable
 fun BottomNavGraph(
     chamaId: String?,
     viewModel: ChamaViewModelRefactored,
+    darkModePrefs: DarkModePrefs,
+    modifier: Modifier = Modifier,
     onCreateChama: () -> Unit,
     onJoinChama: () -> Unit,
     onChamaSelected: (String) -> Unit,
@@ -63,7 +74,8 @@ fun BottomNavGraph(
     val items = listOf(
         BottomNavItem.Dashboard,
         BottomNavItem.Activity,
-        BottomNavItem.Insights
+        BottomNavItem.Insights,
+        BottomNavItem.Profile
     )
 
     val chama by viewModel.chama.collectAsStateWithLifecycle()
@@ -71,6 +83,7 @@ fun BottomNavGraph(
     val isAdmin = chama?.isUserAdmin(currentUserId) ?: false
 
     Scaffold(
+        modifier = modifier,
         bottomBar = {
             NavigationBar {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -122,6 +135,11 @@ fun BottomNavGraph(
                 InsightsScreen(
                     chamaId = chamaId,
                     viewModel = viewModel
+                )
+            }
+            composable(BottomNavItem.Profile.route) {
+                ProfileScreen(
+                    darkModePrefs = darkModePrefs
                 )
             }
         }
